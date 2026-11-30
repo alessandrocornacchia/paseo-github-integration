@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import * as pluginClient from "@getpaseo/plugin/client";
 import { usePaseo, useRpc } from "@getpaseo/plugin/client";
+import type { PaseoApi } from "@getpaseo/client";
 
 import type { BoardItem } from "../../shared/board";
 import { sendOptions } from "../../shared/board";
@@ -19,8 +20,8 @@ const getPaseoClient = multiHost.getPaseoClient;
 const NO_HOSTS: readonly never[] = [];
 const useHosts = multiHost.useHosts ?? (() => NO_HOSTS);
 
-/** A host's whole API, as both `usePaseo()` and `getPaseoClient()` return it. */
-export type HostApi = ReturnType<typeof usePaseo>;
+/** The API both `usePaseo()` and `getPaseoClient()` provide (the latter returns the base `PaseoApi` since 0.18). */
+export type HostApi = PaseoApi;
 
 export interface SendProject {
   id: string;

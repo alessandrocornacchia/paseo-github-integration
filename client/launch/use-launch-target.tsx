@@ -19,8 +19,11 @@ const getPaseoClient = multiHost.getPaseoClient;
 const NO_HOSTS: readonly never[] = [];
 const useHosts = multiHost.useHosts ?? (() => NO_HOSTS);
 
-/** A host's whole API, as both `usePaseo()` and `getPaseoClient()` return it. */
-export type HostApi = ReturnType<typeof usePaseo>;
+/**
+ * A host's API as `getPaseoClient()` returns it. `usePaseo()` returns a superset
+ * on newer SDKs (it adds project handles), so it is assignable to this too.
+ */
+export type HostApi = ReturnType<typeof pluginClient.getPaseoClient>;
 
 export interface SendProject {
   id: string;
